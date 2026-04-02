@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h2 class="fw-bold animate__animated animate__fadeInLeft">Dashboard</h2>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-light" href="/sources">Upload Sources</a>
+    <a class="btn btn-brand animate__animated animate__fadeInRight" href="/check">+ New Check</a>
+  </div>
+</div>
+
+<div class="row g-3 mt-2">
+  <div class="col-md-4">
+    <div class="card glass h-100 animate__animated animate__fadeInUp">
+      <div class="card-body">
+        <div class="small text-muted">Total Scans</div>
+        <div class="display-6 fw-bold">{{ total }}</div>
+        <div class="small text-muted mt-2">Sources Uploaded</div>
+        <div class="h4 fw-bold">{{ src_count }}</div>
+        <div class="small text-muted mt-2">Admin: {{ session.get('admin_email') }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card glass h-100 animate__animated animate__fadeInUp animate__delay-1s">
+      <div class="card-body">
+        <h5 class="fw-bold">Recent Scans</h5>
+        <div class="table-responsive mt-2">
+          <table class="table table-dark table-hover align-middle">
+            <thead>
+              <tr>
+                <th>Time (UTC)</th><th>Title</th><th>Level</th><th>%</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in recent %}
+              <tr>
+                <td class="small text-muted">{{ s['created_at'] }}</td>
+                <td>{{ s['title'] }}</td>
+                <td><span class="badge level-{{ s['level']|lower }}">{{ s['level'] }}</span></td>
+                <td class="fw-bold">{{ s['percent'] }}%</td>
+                <td><a class="btn btn-sm btn-outline-light" href="/result-multi/{{ s['id'] }}">View</a></td>
+              </tr>
+              {% endfor %}
+              {% if not recent %}
+              <tr><td colspan="5" class="text-muted">No scans yet.</td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card glass animate__animated animate__fadeInUp">
+  <div class="card-body">
+    <h2 class="fw-bold">About</h2>
+    <p class="text-muted">
+      This system uses Natural Language Processing (NLP) to detect plagiarism:
+      TF-IDF vectorization + cosine similarity, plus sentence-level evidence extraction.
+    </p>
+    <p class="text-muted">
+      Upload multiple source documents and compare your original content against them.
+    </p>
+    <div class="mt-3 small text-muted">
+      <b>Levels:</b> LOW (green) • MEDIUM (yellow) • HIGH (red) • CRITICAL (pink)
+    </div>
+  </div>
+</div>
+{% endblock %}

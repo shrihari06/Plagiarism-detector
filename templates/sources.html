@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold animate__animated animate__fadeInDown">Upload Source Documents</h2>
+
+<div class="card glass mt-3 animate__animated animate__fadeInUp">
+  <div class="card-body">
+    <form method="POST" enctype="multipart/form-data">
+      <label class="form-label">Upload multiple PDF / DOCX / TXT files (sources)</label>
+      <input class="form-control" type="file" name="sources" multiple required>
+      <div class="small text-muted mt-2">
+        Note: text-based PDFs only. For scanned PDFs, OCR is needed.
+      </div>
+      <button class="btn btn-brand mt-3">Upload Sources</button>
+    </form>
+  </div>
+</div>
+
+<div class="card glass mt-3">
+  <div class="card-body">
+    <h5 class="fw-bold">Uploaded Sources</h5>
+    <div class="table-responsive">
+      <table class="table table-dark table-hover">
+        <thead><tr><th>ID</th><th>Filename</th><th>Time (UTC)</th></tr></thead>
+        <tbody>
+          {% for s in sources %}
+            <tr>
+              <td>{{ s['id'] }}</td>
+              <td>{{ s['filename'] }}</td>
+              <td class="small text-muted">{{ s['created_at'] }}</td>
+            </tr>
+          {% endfor %}
+          {% if not sources %}
+            <tr><td colspan="3" class="text-muted">No sources uploaded yet.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

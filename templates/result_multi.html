@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold animate__animated animate__fadeInDown">Multi-Source Result</h2>
+
+<div class="card glass mt-3 animate__animated animate__fadeInUp">
+  <div class="card-body">
+    <div class="d-flex justify-content-between flex-wrap gap-2">
+      <div>
+        <h5 class="fw-bold mb-1">{{ scan['title'] }}</h5>
+        <div class="small text-muted">Scan Time (UTC): {{ scan['created_at'] }}</div>
+        <div class="small text-muted">Summary: {{ scan['text_b'] }}</div>
+      </div>
+      <div class="text-end">
+        <div class="badge level-{{ scan['level']|lower }} p-2">{{ scan['level'] }}</div>
+        <div class="display-6 fw-bold mt-2">{{ scan['percent'] }}%</div>
+      </div>
+    </div>
+
+    {% if is_high_alert %}
+      <div class="alert alert-danger mt-3 animate__animated animate__shakeX">
+        🚨 <b>HIGH ALERT:</b> Strong plagiarism detected with <b>{{ best.filename }}</b>
+      </div>
+    {% elif scan['level'] == "MEDIUM" %}
+      <div class="alert alert-warning mt-3 animate__animated animate__pulse">
+        ⚠️ Moderate similarity detected. Best match: <b>{{ best.filename }}</b>
+      </div>
+    {% else %}
+      <div class="alert alert-success mt-3 animate__animated animate__fadeIn">
+        ✅ Low similarity. Best match: <b>{{ best.filename }}</b>
+      </div>
+    {% endif %}
+
+    <div class="mt-3">
+      <div class="small text-muted mb-2">Similarity Meter</div>
+      <div class="progress big-meter">
+        <div id="meterBar" class="progress-bar" data-pct="{{ scan['percent'] }}" style="width:0%"></div>
+      </div>
+    </div>
+
+    <hr class="my-4"/>
+
+    <h5 class="fw-bold">Top Matches (Sources)</h5>
+    <div class="table-responsive">
+      <table class="table table-dark table-hover align-middle">
+        <thead>
+          <tr><th>#</th><th>Source File</th><th>Level</th><th>Similarity %</th></tr>
+        </thead>
+        <tbody>
+          {% for r in results %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ r.filename }}</td>
+            <td><span class="badge level-{{ r.level|lower }}">{{ r.level }}</span></td>
+            <td class="fw-bold">{{ r.percent }}%</td>
+          </tr>
+          {% endfor %}
+          {% if not results %}
+          <tr><td colspan="4" class="text-muted">No results.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+      <a class="btn btn-outline-light" href="/sources">Upload More Sources</a>
+      <a class="btn btn-brand" href="/check">New Check</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

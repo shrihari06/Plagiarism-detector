@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold animate__animated animate__fadeInDown">Services</h2>
+
+<div class="row g-3 mt-1">
+  <div class="col-md-4">
+    <div class="card glass h-100 animate__animated animate__zoomIn">
+      <div class="card-body">
+        <h5 class="fw-bold">Multi-Source Comparison</h5>
+        <p class="text-muted">Compare original vs many uploaded sources and rank similarity.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card glass h-100 animate__animated animate__zoomIn animate__delay-1s">
+      <div class="card-body">
+        <h5 class="fw-bold">Evidence Sentences</h5>
+        <p class="text-muted">Shows top matching sentence pairs for the best source.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card glass h-100 animate__animated animate__zoomIn animate__delay-2s">
+      <div class="card-body">
+        <h5 class="fw-bold">History & Reports</h5>
+        <p class="text-muted">All scans stored in SQLite for future viewing.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

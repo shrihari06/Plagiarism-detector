@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold animate__animated animate__fadeInDown">Check Plagiarism (Original vs Multiple Sources)</h2>
+
+<div class="card glass mt-3 animate__animated animate__fadeInUp">
+  <div class="card-body">
+    <form method="POST" enctype="multipart/form-data" onsubmit="startScanAnim()">
+      <label class="form-label">Scan Title</label>
+      <input class="form-control" name="title" placeholder="Eg: Project Report">
+
+      <hr class="my-3"/>
+
+      <label class="form-label fw-bold">Option A: Type/Paste Original Text</label>
+      <textarea class="form-control" name="original_text" rows="7" placeholder="Paste original content here..."></textarea>
+
+      <div class="text-center my-2 text-muted fw-bold">OR</div>
+
+      <label class="form-label fw-bold">Option B: Upload Original File (PDF/DOCX/TXT)</label>
+      <input class="form-control" type="file" name="original_file">
+
+      <button class="btn btn-brand mt-4" type="submit">
+        🔍 Detect Plagiarism
+      </button>
+
+      <div class="scan-loader mt-3" id="scanLoader" style="display:none;">
+        <div class="small text-muted mb-2">Scanning with NLP…</div>
+        <div class="progress">
+          <div class="progress-bar progress-bar-striped progress-bar-animated" style="width:100%"></div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

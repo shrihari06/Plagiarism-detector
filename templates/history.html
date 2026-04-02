@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="fw-bold animate__animated animate__fadeInDown">History</h2>
+
+<div class="card glass mt-3 animate__animated animate__fadeInUp">
+  <div class="card-body table-responsive">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Time (UTC)</th><th>Title</th><th>Level</th><th>%</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in scans %}
+        <tr>
+          <td class="small text-muted">{{ s['created_at'] }}</td>
+          <td>{{ s['title'] }}</td>
+          <td><span class="badge level-{{ s['level']|lower }}">{{ s['level'] }}</span></td>
+          <td class="fw-bold">{{ s['percent'] }}%</td>
+          <td><a class="btn btn-sm btn-outline-light" href="/result-multi/{{ s['id'] }}">View</a></td>
+        </tr>
+        {% endfor %}
+        {% if not scans %}
+        <tr><td colspan="5" class="text-muted">No history found.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
